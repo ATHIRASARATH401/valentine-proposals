@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(to right,#ff9a9e,#fad0c4);
+  font-family:Arial;
+  text-align:center;
+}
+
+.box{
+  background:white;
+  width:90%;
+  max-width:350px;
+  margin:80px auto;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  position:relative;
+}
+
+h2{
+  color:#e91e63;
+  animation: pulse 1.2s infinite alternate;
+}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin-top:15px;
+}
+
+.caption{
+  font-size:18px;
+  color:#e91e63;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+@keyframes pulse{
+  from{transform:scale(1);}
+  to{transform:scale(1.05);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- Page 1: Proposal Question -->
+<div class="box" id="page1">
+  <h2> sravan will you be my Valentine? 💕</h2>
+  <button onclick="yes()">Yes</button>
+  <button onmouseover="move(this)">No</button>
+  <p>Don't try to click No 😜</p>
+</div>
+
+<!-- Page 2: Celebration -->
+<div class="box" id="page2" style="display:none;">
+  <h2>Yaaaahhh! 💖</h2>
+  <p>Be my forever Valentine ❤️</p>
+  <button onclick="startSlideshow()">See Our Moments 💕</button>
+</div>
+
+<!-- Page 3: Slideshow -->
+<div class="box" id="page3" style="display:none;">
+  <h2>Our Beautiful Memories 💕</h2>
+  <img id="slide" src="photo1.jpg">
+  <div class="caption" id="caption">Best Moments</div>
+  <button onclick="share()">Share on WhatsApp 💬</button>
+</div>
+
+<script>
+function yes(){
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+  document.getElementById("music").play();
+
+  confetti({
+    particleCount:150,
+    spread:70,
+    origin:{y:0.6}
+  });
+}
+
+function move(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*250+"px";
+  btn.style.top=Math.random()*250+"px";
+}
+
+// Slideshow Images & Captions
+let images = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+let captions = ["Best Moments","Our First Meet","Our First Ride"];
+let i=0;
+
+function startSlideshow(){
+  document.getElementById("page2").style.display="none";
+  document.getElementById("page3").style.display="block";
+
+  setInterval(function(){
+    i = (i+1) % images.length;
+    document.getElementById("slide").src = images[i];
+    document.getElementById("caption").innerText = captions[i];
+  }, 2000);
+}
+
+// WhatsApp Share
+function share(){
+  const text = "Our beautiful moments 💕 Check this out!";
+  const url = window.location.href;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`);
+}
+</script>
+
+</body>
+</html>
